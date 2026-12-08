@@ -35,6 +35,7 @@ def validate(body: dict[str, Any]) -> dict[str, Any]:
     if not image_url:
         raise InputValidationError("image_url is required")
 
+    # Connexion applies the JSON request defaults defined in openapi.yaml
     config = {
         "image_url": image_url,
         "ra": body.get("ra"),
